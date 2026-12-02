@@ -7,7 +7,6 @@
   --neon-pink: #ff007f;
   --neon-cyan: #00f0ff;
   --neon-purple: #9d4edd;
-  --gap-grid: 12px;
   --font-main: system-ui, -apple-system, sans-serif;
 }
 
@@ -105,7 +104,7 @@ body {
 }
 
 /* ==========================================================================
-   GALERIA I LABELS (S'ajusten a sota)
+   CARRUSEL DE FOTOGRAFIES
    ========================================================================== */
 main {
   max-width: 1200px;
@@ -113,25 +112,131 @@ main {
   padding: 0 1rem;
 }
 
-#galleryGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: var(--gap-grid);
+#photoCarousel {
+  max-width: 900px;
+  margin: 0 auto;
 }
 
-.photo-item {
-  aspect-ratio: 1 / 1;
+#carouselPhotoButton {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 62vh, 680px);
   overflow: hidden;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background-color: #111;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: 12px;
+  background: #09090d;
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.15);
+}
+
+#carouselImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.carousel-control,
+.dialog-close {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--neon-cyan);
+  border-radius: 8px;
+  background: rgba(5, 5, 8, 0.9);
+  color: var(--text-light);
+  font: inherit;
+  font-size: 1.5rem;
   cursor: pointer;
 }
 
-.photo-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.carousel-control:hover,
+.dialog-close:hover {
+  background: var(--neon-cyan);
+  color: #000;
+}
+
+#carouselPosition {
+  min-width: 4.5rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+#toggleCarouselButton {
+  min-width: 11rem;
+  font-size: 1rem;
+}
+
+.photo-dialog {
+  width: min(94vw, 1100px);
+  max-width: none;
+  max-height: 94vh;
+  margin: auto;
+  padding: 1.5rem;
+  overflow: visible;
+  border: 1px solid var(--neon-cyan);
+  border-radius: 12px;
+  background: #08080e;
+  color: var(--text-light);
+  box-shadow: 0 0 28px rgba(0, 240, 255, 0.25);
+}
+
+.photo-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+.photo-dialog-content {
+  position: relative;
+}
+
+.dialog-close {
+  position: absolute;
+  z-index: 1;
+  top: -1rem;
+  right: -1rem;
+}
+
+.dialog-image-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+#dialogImage {
+  display: block;
+  max-width: 100%;
+  max-height: 76vh;
+  min-width: 0;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.lightbox-actions {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.download-btn {
+  display: inline-block;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--neon-pink);
+  border-radius: 8px;
+  color: var(--text-light);
+  text-decoration: none;
+}
+
+.download-btn:hover {
+  background: var(--neon-pink);
+  color: #000;
 }
 
 #mainFooter {
@@ -143,11 +248,33 @@ main {
   margin-top: 4rem;
 }
 
-/* Estils de pantalla gran */
-@media (min-width: 640px) {
-  #galleryGrid {
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 16px;
+@media (max-width: 600px) {
+  #carouselPhotoButton {
+    height: min(58vh, 520px);
+  }
+
+  .carousel-controls {
+    gap: 0.5rem;
+  }
+
+  #toggleCarouselButton {
+    min-width: 8rem;
+  }
+
+  .photo-dialog {
+    width: 100vw;
+    max-height: 100vh;
+    padding: 1rem 0.5rem;
+    border-radius: 0;
+  }
+
+  .dialog-image-row {
+    gap: 0.25rem;
+  }
+
+  #dialogImage {
+    max-width: calc(100vw - 100px);
+    max-height: 78vh;
   }
 }
 

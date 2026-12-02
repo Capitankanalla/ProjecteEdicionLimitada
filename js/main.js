@@ -28,8 +28,8 @@ async function initApp(lang) {
     document.getElementById('uploadStatusMsg').textContent = texts.uploadStatusMsgReady;
     document.getElementById('mainFooter').textContent = texts.footerText;
 
-    // 4. Hidratación dinámica de la cuadrícula y generación de modales nativos
-    hydrateGallery(photosMockArray, texts.downloadText);
+    // 4. Hidratación dinámica del carrusel y del visor de fotografías
+    hydrateGallery(photosMockArray, texts);
     
     // 5. Activación de la simulación del flujo de subida para el test con el usuario
     setupUploadSimulation(texts.uploadStatusMsgUploading, texts.uploadStatusMsgSuccess);
@@ -40,49 +40,121 @@ async function initApp(lang) {
 }
 
 /**
- * Recorre el listado de imágenes, inyecta las celdas en el CSS Grid
- * y genera los contenedores flotantes usando la Popover API.
+ * Configura el carrusel automático y el visor modal de fotografías.
  */
-function hydrateGallery(photos, downloadLabel) {
-  const galleryGrid = document.getElementById('galleryGrid');
-  if (!galleryGrid) return;
-  galleryGrid.innerHTML = ''; // Limpieza de seguridad contra renderizados duplicados
+function hydrateGallery(photos, texts) {
+  const carousel = document.getElementById('photoCarousel');
+  const carouselImage = document.getElementById('carouselImage');
+  const carouselPhotoButton = document.getElementById('carouselPhotoButton');
+  const carouselPosition = document.getElementById('carouselPosition');
+  const toggleCarouselButton = document.getElementById('toggleCarouselButton');
+  const photoDialog = document.getElementById('photoDialog');
+  const dialogImage = document.getElementById('dialogImage');
+  const downloadPhotoButton = document.getElementById('downloadPhotoButton');
 
-  photos.forEach(photo => {
-    // A) Celda de la galería: Botón semántico que actúa como disparador del popover
-    const photoBtn = document.createElement('button');
-    photoBtn.className = 'photo-item';
-    photoBtn.setAttribute('popovertarget', `popover-${photo.id}`);
+  if (!carousel || !carouselImage || !carouselPhotoButton || !photoDialog) return;
+  if (photos.length === 0) {
+    carousel.hidden = true;
+    return;
+  }
 
-    const img = document.createElement('img');
-    img.src = photo.url;
-    img.alt = "Foto galeria";
-    img.loading = 'lazy'; // Lazy loading nativo para optimizar el rendimiento móvil
+  carousel.setAttribute('aria-label', texts.carouselLabel);
+  photoDialog.setAttribute('aria-label', texts.photoDialogLabel);
+  carouselPhotoButton.setAttribute('aria-label', texts.openPhotoText);
+  document.getElementById('previousPhotoButton').setAttribute('aria-label', texts.previousPhotoText);
+  document.getElementById('nextPhotoButton').setAttribute('aria-label', texts.nextPhotoText);
+  document.getElementById('dialogPreviousPhotoButton').setAttribute('aria-label', texts.previousPhotoText);
+  document.getElementById('dialogNextPhotoButton').setAttribute('aria-label', texts.nextPhotoText);
+  document.getElementById('closePhotoDialog').setAttribute('aria-label', texts.closePhotoText);
+  downloadPhotoButton.textContent = `📥 ${texts.downloadText}`;
 
-    photoBtn.appendChild(img);
-    galleryGrid.appendChild(photoBtn);
+  let currentIndex = 0;
+  let isPlaying = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let autoplayTimer;
 
-    // B) Lightbox flotante: Contenedor gestionado de forma nativa por la Popover API del navegador
-    const lightbox = document.createElement('div');
-    lightbox.id = `popover-${photo.id}`;
-    lightbox.setAttribute('popover', '');
-    lightbox.className = 'lightbox';
+  const renderPhoto = () => {
+    const photo = photos[currentIndex];
+    const alt = texts.photoAlt
+      .replace('{number}', String(currentIndex + 1))
+      .replace('{total}', String(photos.length));
 
-    lightbox.innerHTML = `
-      <div class="lightbox-content">
-        <button class="close-lightbox" popovertarget="popover-${photo.id}" popovertargetaction="hide">✕</button>
-        <img src="${photo.url}" alt="Foto gran">
-        <div class="lightbox-actions">
-          <a href="${photo.url}" download="edicion-limitada-${photo.id}.webp" class="download-btn">
-            📥 ${downloadLabel}
-          </a>
-        </div>
-      </div>
-    `;
+    carouselImage.src = photo.url;
+    carouselImage.alt = alt;
+    carouselPhotoButton.setAttribute('aria-label', `${texts.openPhotoText}: ${alt}`);
+    carouselPosition.textContent = `${currentIndex + 1} / ${photos.length}`;
 
-    // Inyección al final del body para aislar por completo el z-index del modal del flujo de la página
-    document.body.appendChild(lightbox);
+    dialogImage.src = photo.url;
+    dialogImage.alt = alt;
+    downloadPhotoButton.href = photo.url;
+    downloadPhotoButton.download = `edicion-limitada-${photo.id}.webp`;
+  };
+
+  const updatePlaybackControl = () => {
+    toggleCarouselButton.textContent = isPlaying ? 'Ⅱ' : '▶';
+    toggleCarouselButton.setAttribute(
+      'aria-label',
+      isPlaying ? texts.pauseCarouselText : texts.playCarouselText
+    );
+    toggleCarouselButton.title = isPlaying ? texts.pauseCarouselText : texts.playCarouselText;
+  };
+
+  const stopAutoplay = () => {
+    window.clearInterval(autoplayTimer);
+    autoplayTimer = undefined;
+  };
+
+  const startAutoplay = () => {
+    stopAutoplay();
+    if (isPlaying && !document.hidden && photos.length > 1) {
+      autoplayTimer = window.setInterval(() => {
+        currentIndex = (currentIndex + 1) % photos.length;
+        renderPhoto();
+      }, 5000);
+    }
+  };
+
+  const pauseCarousel = () => {
+    isPlaying = false;
+    stopAutoplay();
+    updatePlaybackControl();
+  };
+
+  const showPhoto = index => {
+    currentIndex = (index + photos.length) % photos.length;
+    renderPhoto();
+  };
+
+  const navigate = direction => {
+    pauseCarousel();
+    showPhoto(currentIndex + direction);
+  };
+
+  renderPhoto();
+  updatePlaybackControl();
+  startAutoplay();
+
+  document.getElementById('previousPhotoButton').addEventListener('click', () => navigate(-1));
+  document.getElementById('nextPhotoButton').addEventListener('click', () => navigate(1));
+  document.getElementById('dialogPreviousPhotoButton').addEventListener('click', () => showPhoto(currentIndex - 1));
+  document.getElementById('dialogNextPhotoButton').addEventListener('click', () => showPhoto(currentIndex + 1));
+
+  toggleCarouselButton.addEventListener('click', () => {
+    isPlaying = !isPlaying;
+    updatePlaybackControl();
+    startAutoplay();
   });
+
+  carouselPhotoButton.addEventListener('click', () => {
+    pauseCarousel();
+    photoDialog.showModal();
+  });
+
+  document.getElementById('closePhotoDialog').addEventListener('click', () => photoDialog.close());
+  photoDialog.addEventListener('click', event => {
+    if (event.target === photoDialog) photoDialog.close();
+  });
+
+  document.addEventListener('visibilitychange', startAutoplay);
 }
 
 /**

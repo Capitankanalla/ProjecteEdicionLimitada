@@ -7,6 +7,15 @@
     "uploadStatusMsgUploading": "Processant, comprimint i enviant imatges a alta velocitat...",
     "uploadStatusMsgSuccess": "¡Totes les fotos s'han pujat correctament! 🎉",
     "downloadText": "Descarregar foto original",
+    "carouselLabel": "Carrusel de fotos",
+    "previousPhotoText": "Foto anterior",
+    "nextPhotoText": "Foto següent",
+    "pauseCarouselText": "Atura el carrusel",
+    "playCarouselText": "Reprèn el carrusel",
+    "openPhotoText": "Obre la foto ampliada",
+    "closePhotoText": "Tanca",
+    "photoDialogLabel": "Fotografia ampliada",
+    "photoAlt": "Fotografia {number} de {total}",
     "footerText": "\u00A9 Edición Limitada — 2026 by Nano X Tech"
   },
   "es": {
@@ -17,6 +26,15 @@
     "uploadStatusMsgUploading": "Procesando, comprimiendo y enviando imágenes a alta velocidad...",
     "uploadStatusMsgSuccess": "¡Todas las fotos se han subido correctamente! 🎉",
     "downloadText": "Descargar foto original",
+    "carouselLabel": "Carrusel de fotos",
+    "previousPhotoText": "Foto anterior",
+    "nextPhotoText": "Foto siguiente",
+    "pauseCarouselText": "Pausar el carrusel",
+    "playCarouselText": "Reanudar el carrusel",
+    "openPhotoText": "Abrir foto ampliada",
+    "closePhotoText": "Cerrar",
+    "photoDialogLabel": "Fotografía ampliada",
+    "photoAlt": "Fotografía {number} de {total}",
     "footerText": "\u00A9 Edición Limitada — 2026 by Nano X Tech"
   }
   

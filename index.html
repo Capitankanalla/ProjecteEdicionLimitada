@@ -21,12 +21,36 @@
     <p id="uploadStatusMsg"><!-- Dinàmic --></p>
   </section>
 
-  <!-- GALERIA: La graella de fotografies de la cumpleañera -->
+  <!-- CARRUSEL: Les fotografies s'injecten des de photos.json -->
   <main>
-    <div id="galleryGrid">
-      <!-- Les fotos s'injectaran aquí dinàmicament des de photos.json -->
-    </div>
+    <section id="photoCarousel" aria-label="Galeria de fotografies">
+      <div id="carouselSlide">
+        <button id="carouselPhotoButton" type="button">
+          <img id="carouselImage" alt="">
+        </button>
+      </div>
+      <div class="carousel-controls">
+        <button id="previousPhotoButton" class="carousel-control" type="button" aria-label="Foto anterior">‹</button>
+        <span id="carouselPosition" aria-live="polite"></span>
+        <button id="toggleCarouselButton" class="carousel-control" type="button">Ⅱ</button>
+        <button id="nextPhotoButton" class="carousel-control" type="button" aria-label="Foto següent">›</button>
+      </div>
+    </section>
   </main>
+
+  <dialog id="photoDialog" class="photo-dialog">
+    <div class="photo-dialog-content">
+      <button id="closePhotoDialog" class="dialog-close" type="button" aria-label="Tanca">✕</button>
+      <div class="dialog-image-row">
+        <button id="dialogPreviousPhotoButton" class="carousel-control" type="button" aria-label="Foto anterior">‹</button>
+        <img id="dialogImage" alt="">
+        <button id="dialogNextPhotoButton" class="carousel-control" type="button" aria-label="Foto següent">›</button>
+      </div>
+      <div class="lightbox-actions">
+        <a id="downloadPhotoButton" class="download-btn" download></a>
+      </div>
+    </div>
+  </dialog>
 
   <!-- FOOTER: El peu modular -->
   <footer id="mainFooter"></footer>
