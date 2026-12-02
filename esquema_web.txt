@@ -1,0 +1,23 @@
+.
+├── css
+│   └── styles.css
+├── data
+│   ├── capçaleraCartell1.webp
+│   └── capçaleraCartell.webp
+├── docs
+│   └── Requeriments.md
+├── esquema_web.txt
+├── html
+│   └── footer.html
+├── index.html
+├── js
+│   ├── json
+│   │   ├── lang.json
+│   │   └── photos.json
+│   └── main.js
+├── package.json
+├── package-lock.json
+├── README.md
+└── server.js
+
+7 directories, 14 files
