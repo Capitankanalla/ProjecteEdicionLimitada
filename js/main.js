@@ -52,7 +52,7 @@ function hydrateGallery(photos, texts) {
   const dialogImage = document.getElementById('dialogImage');
   const downloadPhotoButton = document.getElementById('downloadPhotoButton');
 
-  // Prioritzar les fotografies amb priority i barrejar la resta.
+  // Priority per establir imatges concretes sempre a la maeixa posició i la resta aleatoriament.
   photos = [
     ...photos
       .filter(photo => Number.isInteger(photo.priority))
@@ -100,6 +100,7 @@ function hydrateGallery(photos, texts) {
     downloadPhotoButton.download = `edicion-limitada-${photo.id}.webp`;
   };
 
+  // Controls per passar les imatges.
   const updatePlaybackControl = () => {
     toggleCarouselButton.textContent = isPlaying ? 'Ⅱ' : '▶';
     toggleCarouselButton.setAttribute(
@@ -120,7 +121,7 @@ function hydrateGallery(photos, texts) {
       autoplayTimer = window.setInterval(() => {
         currentIndex = (currentIndex + 1) % photos.length;
         renderPhoto();
-      }, 3000);
+      }, 2500);
     }
   };
 
