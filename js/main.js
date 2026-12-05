@@ -2,7 +2,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // Configuración de idioma por defecto para el MVP
-  const userLang = 'ca'; 
+  const userLang = 'ca';
   initApp(userLang);
 });
 
@@ -30,7 +30,7 @@ async function initApp(lang) {
 
     // 4. Hidratación dinámica del carrusel y del visor de fotografías
     hydrateGallery(photosMockArray, texts);
-    
+
     // 5. Activación de la simulación del flujo de subida para el test con el usuario
     setupUploadSimulation(texts.uploadStatusMsgUploading, texts.uploadStatusMsgSuccess);
 
@@ -51,6 +51,17 @@ function hydrateGallery(photos, texts) {
   const photoDialog = document.getElementById('photoDialog');
   const dialogImage = document.getElementById('dialogImage');
   const downloadPhotoButton = document.getElementById('downloadPhotoButton');
+
+  // Prioritzar les fotografies amb priority i barrejar la resta.
+  photos = [
+    ...photos
+      .filter(photo => Number.isInteger(photo.priority))
+      .sort((a, b) => a.priority - b.priority),
+
+    ...photos
+      .filter(photo => !Number.isInteger(photo.priority))
+      .sort(() => Math.random() - 0.5)
+  ];
 
   if (!carousel || !carouselImage || !carouselPhotoButton || !photoDialog) return;
   if (photos.length === 0) {
@@ -109,7 +120,7 @@ function hydrateGallery(photos, texts) {
       autoplayTimer = window.setInterval(() => {
         currentIndex = (currentIndex + 1) % photos.length;
         renderPhoto();
-      }, 5000);
+      }, 3000);
     }
   };
 
@@ -164,7 +175,7 @@ function hydrateGallery(photos, texts) {
 function setupUploadSimulation(msgUploading, msgSuccess) {
   const uploadBtn = document.getElementById('uploadBtn');
   const statusMsg = document.getElementById('uploadStatusMsg');
-  
+
   if (!uploadBtn || !statusMsg) return;
 
   uploadBtn.addEventListener('click', () => {
@@ -193,7 +204,7 @@ const starPositions = [
   { x: 75, y: 0.15 },
   { x: 28, y: 0.30 },
   { x: 88, y: 0.42 },
-  { x: 8,  y: 0.55 },
+  { x: 8, y: 0.55 },
   { x: 55, y: 0.68 },
   { x: 20, y: 0.82 },
   { x: 80, y: 0.94 }
