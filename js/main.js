@@ -200,8 +200,6 @@ function setupUploadSimulation(msgUploading, msgSuccess) {
       statusMsg.innerHTML = '';
       for (const file of files) {
         const img = new Image();
-        // Debugant errors. La seguent linia per esborrar:
-        //console.log('ORIGINAL:', file, file instanceof Blob);
         const url = URL.createObjectURL(file);
 
         img.src = url;
@@ -218,11 +216,8 @@ function setupUploadSimulation(msgUploading, msgSuccess) {
 
         if (!webp) throw new Error('Error convertint la imatge.');
 
-        // Debugant errors. La seguent línia per esborrar:
-        //console.log('WEBP:', webp, webp instanceof Blob);
         const previewUrl = URL.createObjectURL(webp);
 
-        // statusMsg.innerHTML = '';
         statusMsg.append(
           Object.assign(document.createElement('p'), {
             textContent: `${msgSuccess} | Original: ${(file.size / 1024).toFixed(1)} KB | WebP: ${(webp.size / 1024).toFixed(1)} KB`
