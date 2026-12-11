@@ -173,23 +173,78 @@ function hydrateGallery(photos, texts) {
  * Captura la interacción sobre el botón de control y simula los estados
  * de red (loading y success) para la fase de validación UX.
  */
+
 function setupUploadSimulation(msgUploading, msgSuccess) {
   const uploadBtn = document.getElementById('uploadBtn');
   const statusMsg = document.getElementById('uploadStatusMsg');
 
   if (!uploadBtn || !statusMsg) return;
 
-  uploadBtn.addEventListener('click', () => {
-    // Modificación de estados en la interfaz para simular latencia de subida
-    statusMsg.textContent = msgUploading;
-    uploadBtn.disabled = true;
-    uploadBtn.style.opacity = '0.5';
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/jpeg,image/png,image/webp';
+  input.multiple = true;
+  input.hidden = true;
+  document.body.appendChild(input);
 
-    setTimeout(() => {
-      statusMsg.textContent = msgSuccess;
+  uploadBtn.addEventListener('click', () => input.click());
+
+  input.addEventListener('change', async () => {
+    const files = Array.from(input.files);
+    if (!files.length) return;
+
+    uploadBtn.disabled = true;
+    statusMsg.textContent = msgUploading;
+
+    try {
+      statusMsg.innerHTML = '';
+      for (const file of files) {
+        const img = new Image();
+        // Debugant errors. La seguent linia per esborrar:
+        //console.log('ORIGINAL:', file, file instanceof Blob);
+        const url = URL.createObjectURL(file);
+
+        img.src = url;
+        await img.decode();
+
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        canvas.getContext('2d').drawImage(img, 0, 0);
+
+        const webp = await new Promise(resolve =>
+          canvas.toBlob(resolve, 'image/webp', 0.65)
+        );
+
+        if (!webp) throw new Error('Error convertint la imatge.');
+
+        // Debugant errors. La seguent línia per esborrar:
+        //console.log('WEBP:', webp, webp instanceof Blob);
+        const previewUrl = URL.createObjectURL(webp);
+
+        // statusMsg.innerHTML = '';
+        statusMsg.append(
+          Object.assign(document.createElement('p'), {
+            textContent: `${msgSuccess} | Original: ${(file.size / 1024).toFixed(1)} KB | WebP: ${(webp.size / 1024).toFixed(1)} KB`
+          }),
+          Object.assign(document.createElement('img'), {
+            src: previewUrl,
+            alt: 'Previsualització WebP',
+            style: 'max-width:100%;max-height:300px;display:block;margin:12px auto'
+          })
+        );
+
+        statusMsg.convertedImage = webp;
+
+        URL.revokeObjectURL(url);
+      }
+    }
+    catch (error) {
+      statusMsg.textContent = error.message || 'Error processant la imatge.';
+    } finally {
       uploadBtn.disabled = false;
-      uploadBtn.style.opacity = '1';
-    }, 2500); // Demora simulada de 2.5 segundos
+      input.value = '';
+    }
   });
 }
 
