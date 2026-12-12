@@ -163,7 +163,9 @@ main {
 }
 
 #carouselPosition {
-  min-width: 4.5rem;
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   text-align: center;

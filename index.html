@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="per recordar i compartir moments especials.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
   <title id="webTitle"><!-- Dinàmic --></title>
   <link rel="stylesheet" href="./css/styles.css">
 </head>
+
 <body>
 
   <!-- HERO: Exclusivament per a la capçalera del cartell de la festa -->
@@ -27,14 +30,14 @@
       </div>
       <div class="carousel-controls">
         <button id="previousPhotoButton" class="carousel-control" type="button" aria-label="Foto anterior">‹</button>
-        <span id="carouselPosition" aria-live="polite"></span>
         <button id="toggleCarouselButton" class="carousel-control" type="button">Ⅱ</button>
         <button id="nextPhotoButton" class="carousel-control" type="button" aria-label="Foto següent">›</button>
       </div>
+      <span id="carouselPosition" aria-live="polite"></span>
     </section>
   </main>
 
-    <!-- CONTROLS: Zona del botó de pujada i estat, independent de l'Hero -->
+  <!-- CONTROLS: Zona del botó de pujada i estat, independent de l'Hero -->
   <section id="uploadControlZone">
     <button id="uploadBtn"><!-- Dinàmic --></button>
     <p id="uploadStatusMsg"><!-- Dinàmic --></p>
@@ -45,7 +48,8 @@
     <div class="photo-dialog-content">
       <button id="closePhotoDialog" class="dialog-close" type="button" aria-label="Tanca">✕</button>
       <div class="dialog-image-row">
-        <button id="dialogPreviousPhotoButton" class="carousel-control" type="button" aria-label="Foto anterior">‹</button>
+        <button id="dialogPreviousPhotoButton" class="carousel-control" type="button"
+          aria-label="Foto anterior">‹</button>
         <img id="dialogImage" alt="">
         <button id="dialogNextPhotoButton" class="carousel-control" type="button" aria-label="Foto següent">›</button>
       </div>
@@ -60,4 +64,5 @@
 
   <script src="./js/main.js"></script>
 </body>
+
 </html>
