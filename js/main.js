@@ -26,7 +26,8 @@ async function initApp(lang) {
     document.getElementById('heroImg').setAttribute('alt', texts.heroAlt);
     document.getElementById('uploadBtn').textContent = texts.uploadBtn;
     document.getElementById('uploadStatusMsg').textContent = texts.uploadStatusMsgReady;
-    //document.getElementById('mainFooter').textContent = texts.footerText;
+    document.getElementById('carouselInstructions').textContent = texts.instructionsText;
+  
     const footer = document.getElementById('mainFooter');
 
     const footerImg = document.createElement('img');
@@ -232,7 +233,7 @@ function setupUpload(msgUploading, msgSuccess) {
 
         if (!webp) throw new Error('Error convertint la imatge.');
         uploadedCount++;
-        
+
         statusMsg.textContent = `${msgSuccess} ${uploadedCount} fotos`;
 
         statusMsg.convertedImage = webp;

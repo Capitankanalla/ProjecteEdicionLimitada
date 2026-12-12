@@ -27,6 +27,7 @@
     "uploadStatusMsgSuccess": "¡Todas las fotos se han subido correctamente! 🎉",
     "downloadText": "Descargar foto original",
     "carouselLabel": "Carrusel de fotos",
+    "instructionsText": "📸 Dale al play y haz clic en una fotografía para ampliarla y descargarla.",
     "previousPhotoText": "Foto anterior",
     "nextPhotoText": "Foto siguiente",
     "pauseCarouselText": "Pausar el carrusel",

@@ -170,6 +170,12 @@ main {
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
+#carouselInstructions {
+  margin-top: 0.75rem;
+  color: var(--neon-cyan);
+  text-align: center;
+  font-size: 1.1rem;
+}
 
 #toggleCarouselButton {
   min-width: 11rem;
