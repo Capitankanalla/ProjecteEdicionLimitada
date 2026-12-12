@@ -2,7 +2,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // Configuración de idioma por defecto para el MVP
-  const userLang = 'ca';
+  const userLang = 'es';
   initApp(userLang);
 });
 
