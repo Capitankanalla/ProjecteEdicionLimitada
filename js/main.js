@@ -26,7 +26,19 @@ async function initApp(lang) {
     document.getElementById('heroImg').setAttribute('alt', texts.heroAlt);
     document.getElementById('uploadBtn').textContent = texts.uploadBtn;
     document.getElementById('uploadStatusMsg').textContent = texts.uploadStatusMsgReady;
-    document.getElementById('mainFooter').textContent = texts.footerText;
+    //document.getElementById('mainFooter').textContent = texts.footerText;
+    const footer = document.getElementById('mainFooter');
+
+    const footerImg = document.createElement('img');
+    footerImg.src = './data/Moltes_gracies.webp';
+    footerImg.alt = 'Muchas gracias por acompañarnos y hacer que este día sea tan especial';
+    footerImg.className = 'footer-banner';
+
+    footer.appendChild(footerImg);
+
+    const footerText = document.createElement('p');
+    footerText.textContent = texts.footerText;
+    footer.appendChild(footerText);
 
     // 4. Hidratación dinámica del carrusel y del visor de fotografías
     hydrateGallery(photosMockArray, texts);

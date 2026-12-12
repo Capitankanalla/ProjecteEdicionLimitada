@@ -248,6 +248,16 @@ main {
   margin-top: 4rem;
 }
 
+#mainFooter .footer-banner {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 1.5rem;
+  background: transparent;
+}
+
 @media (max-width: 600px) {
   #carouselPhotoButton {
     height: min(58vh, 520px);
