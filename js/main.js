@@ -44,7 +44,7 @@ async function initApp(lang) {
     hydrateGallery(photosMockArray, texts);
 
     // 5. Activación de la simulación del flujo de subida para el test con el usuario
-    setupUploadSimulation(texts.uploadStatusMsgUploading, texts.uploadStatusMsgSuccess);
+    setupUpload(texts.uploadStatusMsgUploading, texts.uploadStatusMsgSuccess);
 
   } catch (error) {
     console.error("Error crític inicialitzant l'aplicació:", error);
@@ -186,7 +186,7 @@ function hydrateGallery(photos, texts) {
  * de red (loading y success) para la fase de validación UX.
  */
 
-function setupUploadSimulation(msgUploading, msgSuccess) {
+function setupUpload(msgUploading, msgSuccess) {
   const uploadBtn = document.getElementById('uploadBtn');
   const statusMsg = document.getElementById('uploadStatusMsg');
 
