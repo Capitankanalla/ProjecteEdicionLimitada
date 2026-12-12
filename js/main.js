@@ -212,6 +212,7 @@ function setupUpload(msgUploading, msgSuccess) {
     statusMsg.textContent = msgUploading;
 
     try {
+      let uploadedCount = 0;
       statusMsg.innerHTML = '';
       for (const file of files) {
         const img = new Image();
@@ -231,18 +232,19 @@ function setupUpload(msgUploading, msgSuccess) {
 
         if (!webp) throw new Error('Error convertint la imatge.');
 
-        const previewUrl = URL.createObjectURL(webp);
+        // const previewUrl = URL.createObjectURL(webp);
 
-        statusMsg.append(
-          Object.assign(document.createElement('p'), {
-            textContent: `${msgSuccess} | Original: ${(file.size / 1024).toFixed(1)} KB | WebP: ${(webp.size / 1024).toFixed(1)} KB`
-          }),
-          Object.assign(document.createElement('img'), {
-            src: previewUrl,
-            alt: 'Previsualització WebP',
-            style: 'max-width:100%;max-height:300px;display:block;margin:12px auto'
-          })
-        );
+        // statusMsg.append(
+        //   Object.assign(document.createElement('p'), {
+        //     textContent: `${msgSuccess} | Original: ${(file.size / 1024).toFixed(1)} KB | WebP: ${(webp.size / 1024).toFixed(1)} KB`
+        //   }),
+        //   Object.assign(document.createElement('img'), {
+        //     src: previewUrl,
+        //     alt: 'Previsualització WebP',
+        //     style: 'max-width:100%;max-height:300px;display:block;margin:12px auto'
+        //   })
+        // );
+        statusMsg.textContent = `${msgSuccess} ${file.name}`;
 
         statusMsg.convertedImage = webp;
 
