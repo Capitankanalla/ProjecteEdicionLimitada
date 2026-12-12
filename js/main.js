@@ -92,7 +92,7 @@ function hydrateGallery(photos, texts) {
   downloadPhotoButton.textContent = `📥 ${texts.downloadText}`;
 
   let currentIndex = 0;
-  let isPlaying = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let isPlaying = false; //!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let autoplayTimer;
 
   const renderPhoto = () => {
@@ -132,6 +132,9 @@ function hydrateGallery(photos, texts) {
     if (isPlaying && !document.hidden && photos.length > 1) {
       autoplayTimer = window.setInterval(() => {
         currentIndex = (currentIndex + 1) % photos.length;
+        if (currentIndex === 0) {
+          pauseCarousel();
+        }
         renderPhoto();
       }, 2500);
     }
